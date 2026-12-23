@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GoAl 2.4.0 · Практикум для пользователей</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101321;color:#f4f6fa;font:17px/1.53 "Segoe UI",sans-serif}main{max-width:1520px;margin:auto;padding:2vw 4vw 5vw}header,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{padding-bottom:20px}h1{font-size:clamp(23px,3vw,38px);letter-spacing:-.03em;margin:0}h1 span,b{color:#ffc400}h2{font-size:23px;margin:0 0 12px}a{color:#67dafe;text-underline-offset:4px}small,footer,header div{color:#b4c1d8}section{display:grid;grid-template-columns:minmax(0,1fr) 315px;gap:24px}video{width:100%;aspect-ratio:16/9;border:1px solid #3c4861;background:#080e17;border-radius:12px;display:block}button{color:inherit;font:inherit;text-align:left;background:#1a2035;cursor:pointer;border:1px solid #303953;border-radius:10px;padding:13px;width:100%;display:flex;gap:12px;align-items:baseline;margin:0 0 9px}button:hover,button:focus-visible,button[aria-current]{background:#26324b;border-color:#22c9ff}button time{font:15px Consolas,monospace;color:#ffc400}button span{font-size:16px;font-weight:600}aside p{font-size:15px;color:#b4c1d8}p{margin:12px 0}article{max-width:1030px;margin:28px 0}details{border-top:1px solid #35405a;padding:14px 0}summary{cursor:pointer;font-size:19px;font-weight:600}code,pre{font:16px/1.5 Consolas,monospace;color:#a1e8ff;overflow-wrap:anywhere}pre{padding:16px;border-radius:8px;background:#090e1b;white-space:pre-wrap}footer{font-size:15px;border-top:1px solid #35405a;padding-top:16px}a:focus-visible,summary:focus-visible{outline:2px solid #ffc400;outline-offset:3px}@media(max-width:980px){section{display:block}aside{margin-top:18px}main{padding-top:20px}button{padding:10px}h2{font-size:20px}}
+button time{margin-left:auto;white-space:nowrap}button span{flex:1}
+.row span{display:flex;gap:18px}
+aside button{margin-bottom:5px;padding:8px 11px;min-height:44px}aside h2{font-size:19px;margin-bottom:8px}aside button+h2{margin-top:16px}aside time{font-variant-numeric:tabular-nums}
+</style>
+<main>
+<header><h1><span>GoAl 2.4.0</span> · Практикум для пользователей</h1><div>10 уроков · 18 мин 56 с · RU</div></header>
+<section>
+<div>
+<video controls playsinline preload="metadata" aria-label="01. Первый запуск" src="lessons/01-start.mp4">Откройте <a href="lessons/01-start.mp4">видеофайл</a> в плеере.</video>
+<p class="row"><strong id="current" aria-live="polite">01. Первый запуск</strong><span><a id="download" href="lessons/01-start.mp4" download>Скачать MP4</a><a id="subtitles" href="lessons/01-start.srt" download>Субтитры SRT</a></span></p>
+<small>Голос Silero · xenia. Текст уже есть в кадре.</small>
+</div>
+<aside>
+<h2>01–05 · Основы</h2>
+<button data-file="lessons/01-start" aria-current="true"><span>01. Первый запуск</span><time datetime="PT97.08S">01:37</time></button>
+<button data-file="lessons/02-runtime-service"><span>02. Рантайм и первый сервис</span><time datetime="PT99.04S">01:39</time></button>
+<button data-file="lessons/03-diagnostics"><span>03. Запуск и диагностика</span><time datetime="PT86.16S">01:26</time></button>
+<button data-file="lessons/04-pipeline"><span>04. Пайплайн и команда</span><time datetime="PT93.16S">01:33</time></button>
+<button data-file="lessons/05-instruction"><span>05. Первая инструкция</span><time datetime="PT120.92S">02:01</time></button>
+<h2>06–10 · Управление и ресурсы</h2>
+<button data-file="lessons/06-settings"><span>06. Настройки GoAl</span><time datetime="PT112.40S">01:52</time></button>
+<button data-file="lessons/07-export"><span>07. Экспорт конфигурации</span><time datetime="PT106.72S">01:47</time></button>
+<button data-file="lessons/08-import"><span>08. Импорт конфигурации</span><time datetime="PT122.84S">02:03</time></button>
+<button data-file="lessons/09-api"><span>09. API GoAl</span><time datetime="PT152.96S">02:33</time></button>
+<button data-file="lessons/10-resources"><span>10. Ресурсы</span><time datetime="PT144.36S">02:24</time></button>
+<p>Каждый урок открывается отдельно. Команды для PowerShell и Linux есть в практике к уроку 9.</p>
+<p><a href="notes.md" download>Скачать конспект</a></p>
+</aside>
+</section>
+<article>
+<h2>Практика по урокам</h2>
+<details open><summary>1. Запустите GoAl локально</summary>
+<p>Выберите на <a href="https://github.com/dsdred/goal-starter/releases/tag/v2.4.0">странице версии 2.4.0</a> архив для вашей системы x64 и файл <code>checksums.txt</code>. Сверьте SHA-256 по конспекту. Распакуйте архив в новую папку. Выполните команды рядом с исполняемым файлом, если там ещё нет <code>goal.json</code>.</p>
+<b>Windows · PowerShell</b><pre>Copy-Item goal.example.json goal.json
+.\goal.exe</pre>
+<b>Linux</b><pre>cp goal.example.json goal.json
+./goal</pre>
+<p>Откройте <code>http://127.0.0.1:8088</code>. Найдите «Рантаймы», «Сервисы» и «Экземпляры».</p>
+</details>
+<details><summary>2. Сохраните сервис с собственным путём к модели</summary>
+<p>В «Рантаймах» задайте рабочую папку и имя программы. В «Сервисах» создайте запись с этим рантаймом. Подставьте реальный путь к совместимому файлу GGUF. Пример для Windows и отдельный вариант для Linux приведены ниже.</p>
+<pre>-m "C:\AI\models\Qwen.gguf" --host 127.0.0.1 --port 8085</pre>
+<pre>-m "/home/user/models/Qwen.gguf" --host 127.0.0.1 --port 8085</pre>
+<p>Отключите автостарт. После создания проверьте, что у сервиса указан нужный рантайм и статус «Остановлен».</p>
+</details>
+<details><summary>3. Проверьте запуск и найдите причину ошибки</summary>
+<p>Нажмите «Запустить». Сверьте PID на карточке и в «Экземплярах». Дождитесь ответа на пробный запрос в вашем клиенте. После упражнения остановите свой экземпляр.</p>
+<p>Если в логах появилось <code>address already in use</code>, проверьте адрес и порт. В аргументах остановленного сервиса выберите свободный порт, сохраните и запустите снова. Укажите такой же порт в клиенте. Если запустить модель не удалось, проверьте путь после <code>-m</code>.</p>
+</details>
+<details><summary>4. Настройте два порта и одну команду</summary>
+<p>В «Пайплайнах» добавьте сервис дважды. Сначала выберите «Из сервиса» с портом 8085. Затем выберите «Свои» и укажите всю строку с другим свободным портом.</p>
+<pre>-m "C:\AI\models\Qwen.gguf" --host 127.0.0.1 --port 8086</pre>
+<p>В «Командах» выберите тип «Пайплайн», созданную группу и действие «Запустить». Сохраните команду. Если ресурсов хватает, выполните её и проверьте обе записи. После упражнения остановите группу.</p>
+</details>
+<details><summary>5. Проверьте сохранение, отмену и запуск инструкции</summary>
+<p>Создайте инструкцию <code>first-demo</code>. Откройте редактор, нажмите «Авто-раскладка», выберите входной блок и сохраните комментарий «Первая версия». Дождитесь подтверждения. Допишите слово «черновик» и выберите «Выйти без сохранения».</p>
+<p>Откройте схему ещё раз. В комментарии должна остаться только «Первая версия». Выйдите, запустите инструкцию и проверьте оба шага. Создайте копию с другим именем и собственной заметкой. Сравните результаты через «Запуски» до перезапуска GoAl. История общая для всех инструкций.</p>
+</details>
+<details><summary>6. Настройки GoAl</summary>
+<p>Откройте «Настройки» → «Сервер». Запишите адрес и порт панели. Порт сервиса из урока 2 задаётся отдельно. Для упражнения подойдёт локальная учебная копия без запущенных задач.</p>
+<p>Нажмите «Изменить», оставьте <code>127.0.0.1</code> и укажите свободный порт, например <code>8090</code> вместо <code>8088</code>. Допустимы номера от 1 до 65535. Если включён TLS, его порт должен отличаться. Нажмите «Сохранить» и перезапустите GoAl. Простого обновления страницы недостаточно.</p>
+<p>Откройте <code>http://127.0.0.1:8090</code>. Если панель недоступна, проверьте адрес и сообщения о занятом порте в терминале. Версию и платформу можно сверить в «О программе». Чтобы вернуть исходный порт, повторите процедуру с прежним номером.</p>
+<p>Для входа по паролю включите «Авторизация» в той же форме. При первой настройке задайте имя администратора и дважды введите пароль. Сохраните изменения и перезапустите GoAl. При последующем редактировании пустое поле сохраняет уже установленный пароль.</p>
+</details>
+<details><summary>7. Экспорт конфигурации</summary>
+<p>Откройте «Настройки» → «Переносимая конфигурация» → «Экспорт». Выбор «Всё» выгружает рантаймы, сервисы и пайплайны. Команды, инструкции и настройки сервера в этот файл не входят.</p>
+<p>Для переноса одной программы выберите «Рантайм». Вариант «Сервис» включает его рантайм. Для примера из урока 4 выберите «Пайплайн» → «Два порта». Нажмите «Скачать». Если диалог не открылся, найдите <code>goal-portable-config.json</code> в загрузках браузера.</p>
+<p>Откройте копию JSON. Сверьте <code>format</code> со значением <code>goal-portable-config</code> и <code>version</code> со значением <code>1</code>. В примере списки <code>runtimes</code>, <code>models</code> и <code>pipelines</code> содержат по одному объекту. Внутри пайплайна один сервис используется дважды, на портах 8085 и 8086.</p>
+<p>Переменные окружения переносятся только по именам (<code>environment_keys</code>). Аргументы запуска сохраняются полностью. Перед передачей файла проверьте их на наличие ключей доступа и личных путей. Программы и веса модели перенесите отдельно.</p>
+</details>
+<details><summary>8. Импорт конфигурации</summary>
+<p>На учебной копии откройте «Настройки» → «Переносимая конфигурация» → «Импорт». Нажмите «Выбрать файл» и укажите доверенный JSON размером до 10 МиБ. Нажмите «Проверить». Этот шаг показывает план без записи.</p>
+<p>Сверьте план. В примере рантайм уже совпадает, сервис с тем же ID будет восстановлен, а пайплайн добавлен. Восстановление вернёт порт 8085 из файла вместо местного 8087. Если требуется сохранить местный вариант, остановитесь на проверке.</p>
+<p>Если имя рантайма занято записью с другим ID, устраните конфликт и повторите проверку. При блокировке хотя бы одной записи весь импорт отменяется. Если всё уже совпадает, кнопка «Импорт» тоже неактивна.</p>
+<p>Если хотите применить план, нажмите «Импорт» → «Подтвердить». GoAl заново проверит план. Найдите «Два порта» в «Пайплайнах». Импорт не запускает процессы, но при следующем запуске GoAl может сработать автостарт. Заранее проверьте пути, порты и переменные окружения.</p>
+</details>
+<details><summary>9. API GoAl</summary>
+<p>Используйте адрес панели. В примерах ниже она работает на порту <code>8088</code>. Если оставили <code>8090</code>, замените номер во всех командах. Для проверки самого GoAl достаточно запросов <code>health</code> и <code>version</code>. Они доступны без входа. Для проверки модели понадобится отдельный запрос через её клиент.</p>
+<p><b>Windows · PowerShell</b></p>
+<pre>Invoke-RestMethod http://127.0.0.1:8088/api/v1/health
+Invoke-RestMethod http://127.0.0.1:8088/api/v1/version</pre>
+<p><b>Linux</b></p>
+<pre>curl -sS http://127.0.0.1:8088/api/v1/health
+curl -sS http://127.0.0.1:8088/api/v1/version</pre>
+<p>При включённой авторизации сначала войдите в панель и открывайте следующие адреса в новой вкладке того же браузера. В списке <code>models</code> найдите поле <code>id</code> нужного сервиса. В следующих двух адресах замените <code>qwen-demo</code> этим идентификатором. Поле <code>runtime_id</code> относится к программе запуска.</p>
+<pre>http://127.0.0.1:8088/api/v1/models
+http://127.0.0.1:8088/api/v1/models/qwen-demo/status
+http://127.0.0.1:8088/api/v1/export?model_id=qwen-demo</pre>
+<p>В ответе на запрос состояния <code>count</code> показывает число записей об экземплярах, <code>running</code> учитывает работающие и запускающиеся экземпляры. При <code>count = 2</code> и <code>running = 0</code> обе записи есть, но активных запусков нет. Подробности доступны по адресу <code>/api/v1/instances</code>.</p>
+<p>Последний адрес выгружает сервис вместе с рантаймом. В одном запросе указывайте только один из параметров <code>model_id</code>, <code>runtime_id</code> или <code>pipeline_id</code>. Сохраните ответ как <code>goal-portable-config.json</code> в отдельной папке и перейдите в неё в терминале.</p>
+<p><b>Проверка без записи.</b> Следующие команды рассчитаны на локальный учебный стенд, где вход изначально не требуется. Сохраните <code>dry_run=true</code> в адресе. Если убрать этот параметр, сервер попытается применить импорт.</p>
+<p><b>Windows · PowerShell</b></p>
+<pre>Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:8088/api/v1/import?dry_run=true' -ContentType 'application/json' -InFile '.\goal-portable-config.json'</pre>
+<p><b>Linux</b></p>
+<pre>curl -sS -H "Content-Type: application/json" \
+  --data-binary "@goal-portable-config.json" \
+  "http://127.0.0.1:8088/api/v1/import?dry_run=true"</pre>
+<p>Терминал не наследует вход из браузера. При включённой авторизации используйте «Проверить» из урока 8. Для такого POST через API клиенту нужны сессия <code>goal_session</code>, cookie <code>goal_csrf_token</code> и заголовок <code>X-CSRF-Token</code> с тем же значением токена.</p>
+<p>Проверьте <code>dry_run</code> и <code>can_import</code>. Сравните <code>created</code>, <code>updated</code> и <code>unchanged</code>. Если загрузить только что выгруженный файл обратно без изменений, <code>can_import</code> будет ложным, а список <code>blocked</code> пустым. При конфликте изучите <code>blocked</code>. Код 400 указывает на ошибку запроса, 409 на конфликт при импорте, 413 на превышение размера файла.</p>
+<p><a href="https://github.com/dsdred/goal-starter/blob/v2.4.0/docs/API.md">Справочник API GoAl 2.4.0</a></p>
+</details>
+<details><summary>10. Ресурсы и запас видеопамяти</summary>
+<p>Откройте «Дополнительно» → «Ресурсы». Страница показывает состояние компьютера, на котором работает GoAl. Для первого замера достаточно открыть панель. При отсутствии видеокарты можно выполнить упражнение с ЦП и ОЗУ.</p>
+<p>Запишите загрузку ЦП, число логических ядер и доступную оперативную память. В примере доступно 20 ГиБ из 32. Занятые 12 ГиБ GoAl вычислил по разности, поэтому рядом стоит «оценка».</p>
+<p>На карточке нужного GPU найдите «Свободно». Сравните данные до и после запуска одного учебного сервиса из урока 3. Нажмите «Обновить» или подождите пять секунд, оставив страницу видимой. Если видеокарт несколько, сравнивайте одну и ту же карточку.</p>
+<p>До запуска свободно 22 ГиБ видеопамяти, после запуска — 6 ГиБ. Сейчас занято 75% видеопамяти, а загрузка GPU составляет 2%. Это разные показатели. Свободный объём берите из строки «Свободно». Температура и мощность видны, когда их сообщает источник.</p>
+<p>Если есть список «Наблюдаемые процессы GoAl», раскройте его. Найдите такой же PID в разделе «Процессы GoAl». В примере это 12480. Нажмите «Дерево процессов» и посмотрите, у какой строки есть метка GPU. Здесь она у дочернего процесса 12512. Связь не позволяет определить размещение отдельных слоёв модели. Значение RSS относится к оперативной памяти процесса.</p>
+<p>Статус «Частично» означает, что часть показателей недоступна. Прочерк означает отсутствие измерения, а 0% — измеренный ноль. Пустой список процессов ожидаем, если нет отслеживаемых активных запусков.</p>
+<p>Самопроверка. Для следующего запуска требуется ещё 8 ГиБ видеопамяти, свободно 6 ГиБ. Даже при загрузке GPU 2% не хватает 2 ГиБ. Дождитесь освобождения памяти и повторите замер. Если вы запускали учебный сервис, остановите свой экземпляр после упражнения.</p>
+<p>Для сравнения с уроком 9 откройте в том же браузере <code>http://127.0.0.1:8088/api/v1/system/resources</code>. Подставьте адрес своей панели. Сверьте строки отчёта с интерфейсом, учитывая время замера.</p>
+</details>
+</article>
+<footer>Кадры веб-интерфейса GoAl 2.4.0 получены на учебных данных. Статусы процессов, логи и результаты смоделированы. Для просмотра достаточно сохранить файлы курса в одной папке.<br>Озвучка создана локально с помощью <a href="https://github.com/snakers4/silero-models#licence">Silero Models</a> от Silero Team. Модель v5_6_ru, голос xenia. <a href="https://github.com/snakers4/silero-models/blob/master/LICENSE">Лицензия модели CC BY-NC-SA 4.0</a>.</footer>
+</main>
+<script>
+const player=document.querySelector('video');
+const choices=Array.from(document.querySelectorAll('button[data-file]'));
+for(const btn of choices)btn.addEventListener('click',()=>{
+  const file=btn.dataset.file;
+  const title=btn.querySelector('span').textContent;
+  const url=file+'.mp4';
+  if(player.getAttribute('src')!==url)player.src=url;
+  else player.currentTime=0;
+  document.getElementById('download').href=url;
+  document.getElementById('subtitles').href=file+'.srt';
+  document.getElementById('current').textContent=title;
+  player.setAttribute('aria-label',title);
+  for(const other of choices)other.removeAttribute('aria-current');
+  btn.setAttribute('aria-current','true');
+  player.play().catch(err=>{if(err.name!=='AbortError')player.focus()});
+  if(player.getBoundingClientRect().top<0)player.scrollIntoView({block:'start'});
+});
+</script>
+</html>

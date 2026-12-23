@@ -1,0 +1,6 @@
+*.mp4 binary
+*.srt text eol=lf
+*.html text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+.gitattributes text eol=lf
